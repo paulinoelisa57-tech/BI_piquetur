@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIQUETUR | Desempenho de Agregados</title>
+  <link rel="stylesheet" href="/static/style.css?v=13">
+  <link rel="stylesheet" href="/static/spot.css?v=22">
+  <script src="/static/app.js?v=22-spot-gerencial" defer></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="marca"><div class="marca-simbolo">P</div><div><strong>PIQUETUR</strong><small>INTELIGÊNCIA LOGÍSTICA</small></div></div>
+    <div class="menu-titulo">PERFORMANCE</div>
+    <nav class="navegacao">
+      <button class="nav ativo" data-aba="ranking"><span>▦</span> Visão executiva</button>
+      <button class="nav" data-aba="motorista"><span>◫</span> Evolução individual</button>
+      <button class="nav" data-aba="gestao"><span>⚙</span> Gestão e importações</button>
+      <button class="nav" data-aba="spot"><span>⬡</span> SPOT · Rotas para aprovação</button>
+    </nav>
+    <div class="sidebar-info"><div class="pulse-dot"></div><span>CONTROLE DE AGREGADOS</span><p>Receita SSW • Diária • KM excedente informado</p></div>
+    <div class="sidebar-rodape">BI AGREGADOS <span>v22.0</span></div>
+  </aside>
+  <main class="workspace">
+    <header class="barra-superior">
+      <div class="breadcrumb">LOGÍSTICA <span>/</span> GESTÃO DE AGREGADOS <span>/</span> <b id="nomeAba">VISÃO EXECUTIVA</b></div>
+      <div class="acoes-header">
+        <label class="filtro-mes">MÊS <select id="mesSelect" aria-label="Mês de análise"><option value="">Sem importações</option></select></label>
+        <label class="filtro-mes">DATA INICIAL <input type="date" id="dataInicio" aria-label="Data inicial" required></label>
+        <label class="filtro-mes">DATA FINAL <input type="date" id="dataFim" aria-label="Data final" required></label>
+        <label class="filtro-mes">AGREGADOS <select id="motoristaFiltro" aria-label="Selecionar agregado"><option value="">Todos os agregados</option></select></label>
+        <label class="filtro-mes">ROTA CONTRATADA <select id="rotaSelect" aria-label="Rotas do motorista selecionado"><option value="">Todas as rotas</option></select></label>
+        <button id="btnAtualizar" class="btn secundario">↻ Atualizar</button>
+      </div>
+    </header>
+    <section class="page ativo" id="pagina-ranking">
+      <div class="page-hero"><div><div class="eyebrow">CENTRAL DE INTELIGÊNCIA OPERACIONAL</div><h1>Desempenho de <em>Agregados.</em></h1><p>Eficiência de frota dedicada, rentabilidade das rotas e evolução do MKP.</p></div><div class="hero-mark">P<span>+</span></div></div>
+      <div id="alertaGeral" class="alerta oculto"></div>
+      <section class="kpis" id="kpisGerais"></section>
+      <div id="periodoAplicado" class="periodo-aplicado"></div>
+      <article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">COMPARATIVO DE RENTABILIDADE</span><h2>Melhores e menores MKPs por rota contratual</h2><p>Receita e custo consolidados dos agregados de cada rota. Clique em uma rota para filtrar o painel.</p></div></div><div id="graficoRotas" class="rotas-ranking"></div></article>
+      <div class="colunas principal">
+        <article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">TENDÊNCIA DE PERFORMANCE</span><h2>Evolução diária do MKP</h2></div><span class="pill">Diário × acumulado</span></div><div id="graficoGeral" class="grafico"></div><div class="legenda"><span><i class="dot vinho"></i> MKP diário</span><span><i class="dot cinza"></i> MKP acumulado</span></div></article>
+        <article class="painel destaque-lateral"><div class="painel-cabecalho"><div><span class="eyebrow">GESTÃO ATIVA</span><h2>Radar de desempenho</h2></div></div><div id="radar"></div></article>
+      </div>
+      <article class="painel ranking-painel"><div class="painel-cabecalho"><div><span class="eyebrow">COMPARATIVO ENTRE AGREGADOS</span><h2>Ranking de rentabilidade</h2><p>Somente agregados da tabela de rotas contratadas. Clique em um motorista para abrir o desempenho.</p></div><div class="tags"><span class="pill">Meta: <b id="metaLabel">30%</b></span></div></div><div class="table-wrap"><table><thead><tr><th>#</th><th>MOTORISTA / PLACA</th><th>FILIAL / ROTA</th><th>RECEITA</th><th>CUSTO</th><th>RESULTADO</th><th>MKP</th><th>STATUS</th></tr></thead><tbody id="rankingTabela"></tbody></table></div></article>
+    </section>
+    <section class="page" id="pagina-motorista">
+      <div class="titulo-pagina"><div><span class="eyebrow">INTELIGÊNCIA INDIVIDUAL</span><h1>Raio-X de performance</h1><p>Selecione o nome no filtro AGREGADOS, acima, para consultar o desempenho financeiro e operacional.</p></div></div>
+      <div class="motorista-identidade" id="motoristaIdentidade"></div>
+      <section class="kpis" id="kpisMotorista"></section>
+      <div class="colunas principal"><article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">RENTABILIDADE AO LONGO DO TEMPO</span><h2>MKP diário e acumulado</h2></div></div><div id="graficoMotorista" class="grafico"></div><div class="legenda"><span><i class="dot vinho"></i> MKP diário</span><span><i class="dot cinza"></i> MKP acumulado</span></div></article><article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">CUSTO × RECEITA</span><h2>Resumo operacional</h2></div></div><div id="resumoMotorista"></div></article></div>
+      <div class="colunas formularios"><article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">MOVIMENTAÇÃO DE CARGA</span><h2>Peso transportado por dia (kg)</h2></div></div><div id="graficoPeso" class="grafico"></div></article><article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">ORIGENS E DESTINOS DO SSW</span><h2>Receita por trecho realizado</h2><p>Não rateia artificialmente o custo da diária entre trechos.</p></div></div><div class="table-wrap"><table><thead><tr><th>TRECHO</th><th>RECEITA CTE</th><th>VALOR NF</th><th>PESO (KG)</th></tr></thead><tbody id="trechosMotoristaTabela"></tbody></table></div></article></div>
+      <p class="nota-metodologia">O <b>Valor Total NF</b> aparece como card nas duas páginas. É a soma de VLR MERC (SSW 0146) sem deduplicar notas fiscais repetidas; por isso não equivale à receita de frete. Valor da rota = diária contratada vigente, não o faturamento da rota. O peso vem de PESO CALCULO no SSW 0146.</p>
+      <article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">AUDITORIA FINANCEIRA</span><h2>Detalhamento por dia</h2><p>Manifestos reais do SSW, receita, NF, peso, custo contratual ou valor excepcional por dia.</p></div></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>MANIFESTO</th><th>RECEITA CTE</th><th>VALOR TOTAL NF</th><th>PESO (KG)</th><th>VALOR PAGO / DIÁRIA</th><th>KM RODADO</th><th>KM CONTRATUAL</th><th>KM EXCEDENTE</th><th>VALOR EXCEDENTE (R$)</th><th>OUTRAS EXTRAS</th><th>CUSTO TOTAL</th><th>MKP</th><th>APONTAMENTO</th></tr></thead><tbody id="detalheTabela"></tbody></table></div></article>
+    </section>
+    <section class="page" id="pagina-gestao">
+      <div class="titulo-pagina"><div><span class="eyebrow">GOVERNANÇA DE DADOS</span><h1>Gestão e apontamentos</h1><p>Importe as receitas do SSW e registre os custos fora do contrato.</p></div><span class="pill">Lançamentos liberados</span></div>
+      <div class="colunas formularios">
+        <article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">ETAPA 01</span><h2>Importar SSW</h2></div></div><form id="formSSW"><label class="control-label">EXTRAÇÃO DE FRETE / MANIFESTO (.XLSX)<input name="arquivo" type="file" accept=".xlsx" required></label><div class="aviso">A importação substitui inteiramente os dados dos meses presentes no arquivo. Envie a extração completa do mês, não uma amostra.</div><label class="check"><input name="substituir_mes" value="sim" type="checkbox" required> Confirmo a substituição dos meses identificados</label><button class="btn primario largo" type="submit">Importar base SSW</button></form></article>
+        <article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">ETAPA 02</span><h2>Cadastrar rotas e tarifas</h2></div></div><form id="formRotas"><label class="control-label">ARQUIVO ROTAS ATUAL 4 (.XLSX)<input name="arquivo" type="file" accept=".xlsx" required></label><label class="control-label">INÍCIO DA VIGÊNCIA DOS VALORES<input name="inicio" id="vigenciaImportacao" type="date" value="2026-11-01" required></label><div class="aviso">O arquivo alimenta contratos novos. Tarifas já cadastradas para a mesma data não serão sobrescritas.</div><button class="btn primario largo" type="submit">Importar contratos</button></form></article>
+      </div>
+      <div class="colunas formularios">
+        <article class="painel">
+          <div class="painel-cabecalho"><div><span class="eyebrow">ETAPA 03 · KM TOTAL RODADO</span><h2>Quilometragem rodada e despesas</h2><p>Informe os KM percorridos e o VALOR FINANCEIRO do excedente já apurado. O custo utiliza o valor em reais diretamente, sem multiplicar por KM.</p></div></div>
+          <form id="formExtra">
+            <label class="control-label">MOTORISTA / AGREGADO<select name="placa" id="extraPlaca" required></select></label>
+            <div class="campos-2">
+              <label class="control-label">DATA OPERACIONAL<input name="dia" id="extraDia" type="date" required></label>
+              <label class="control-label">KM CONTRATUAL DA ROTA<input id="extraKmBase" type="text" readonly value="—"></label>
+              <label class="control-label">KM TOTAL EFETIVAMENTE RODADO<input name="km_rodado" id="extraKmRodado" type="number" min="0" max="10000" step="0.01" placeholder="Ex.: 1070,39" required></label>
+              <label class="control-label">VALOR DO EXCEDENTE JÁ CALCULADO (R$)<input name="valor_excedente" id="extraValorExcedente" type="number" min="0" max="1000000" step="0.01" placeholder="Ex.: 611,39"></label>
+              <label class="control-label">PEDÁGIO EXTRA (R$)<input name="pedagio" type="number" min="0" step="0.01" value="0"></label>
+              <label class="control-label">AJUDANTE (R$)<input name="ajudante" type="number" min="0" step="0.01" value="0"></label>
+              <label class="control-label">OUTROS ADICIONAIS (R$)<input name="adicional" type="number" min="0" step="0.01" value="0"></label>
+            </div>
+            <label class="control-label">OBSERVAÇÃO<input name="observacao" type="text" maxlength="500" placeholder="Ex.: trajeto adicional / cidade atendida"></label>
+            <div class="custo-extra-preview" id="extraPreview" aria-live="polite">Selecione agregado e data para conferir a quilometragem da rota.</div>
+            <p id="avisoKmLegado" class="aviso oculto">Existe lançamento anterior de KM excedente para esta data. Informe o KM TOTAL rodado para recalcular e substituir o valor anterior na apuração.</p>
+            <button class="btn primario largo" type="submit">Salvar KM rodado e recalcular MKP</button>
+          </form>
+          <p class="nota-metodologia">O custo da diária/rota vem da coluna VALOR ROTA da planilha Rotas atual 4.xlsx. O excedente físico é MAX(0, KM rodado − KM contratado); o valor financeiro correspondente já é informado pela operação e NÃO é multiplicado pelo valor por KM. Preencha o valor financeiro em R$ já apurado pela operação. Para lançamentos históricos, o BI mantém o valor nominal cadastrado (ex.: R$ 611,39 para Regiano) até a revisão do apontamento. Para rodagem abaixo do contrato, use a ETAPA 05. Uma diária por agregado/dia.</p>
+        </article>
+        <article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">ETAPA 04</span><h2>Atualização de contrato</h2></div></div><form id="formContrato"><label class="control-label">AGREGADO<select id="contratoPlaca" required></select></label><div class="campos-2"><label class="control-label">MOTORISTA<input name="nome" id="contratoNome" required></label><label class="control-label">FILIAL<input name="filial" id="contratoFilial"></label><label class="control-label">ROTA CONTRATADA<input name="rota" id="contratoRota"></label><label class="control-label">VIGÊNCIA A PARTIR DE<input name="inicio" id="contratoInicio" type="date" required></label><label class="control-label">DIÁRIA (R$)<input name="diaria" id="contratoDiaria" type="number" min="0.01" step="0.01" required></label><label class="control-label">TARIFA INDIVIDUAL KM (R$)<input name="valor_km" id="contratoValorKm" type="number" min="0.000001" step="0.000001" required></label></div><div class="aviso">Informe uma nova data para criar outra vigência. Reutilizar a mesma data atualiza essa tarifa.</div><button class="btn primario largo" type="submit">Salvar contrato / vigência</button></form></article>
+      </div>
+      <article class="painel" id="painelBaixaKm">
+        <div class="painel-cabecalho"><div><span class="eyebrow">ETAPA 05 · EXCEÇÃO OPERACIONAL</span><h2>Baixa quilometragem e valor especial</h2><p>Use quando o motorista rodou menos que a rota contratada, por exemplo devido a caminhão quebrado. O valor pago é diferente da diária contratada.</p></div></div>
+        <form id="formBaixaKm">
+          <div class="campos-2">
+            <label class="control-label">MOTORISTA / AGREGADO<select name="placa" id="baixaPlaca" required></select></label>
+            <label class="control-label">DATA OPERACIONAL<input type="date" name="dia" id="baixaDia" required></label>
+            <label class="control-label">KM DA ROTA CONTRATADA<input type="text" id="baixaKmBase" readonly></label>
+            <label class="control-label">KM REALMENTE RODADO<input type="number" name="km_rodado" id="baixaKmRodado" min="0" max="10000" step="0.01" placeholder="Ex.: 200" required></label>
+            <label class="control-label">FORMA DE REMUNERAÇÃO<select name="forma_preco" id="baixaFormaPreco"><option value="VALOR_DIA">Valor final negociado para o dia</option><option value="TARIFA_ESPECIAL">Tarifa especial por KM realizado</option></select></label>
+            <label class="control-label" id="baixaValorDiaWrap">VALOR ACORDADO PARA O DIA (R$)<input type="number" name="valor_dia" id="baixaValorDia" min="0" step="0.01" placeholder="Valor reduzido"></label>
+            <label class="control-label oculto" id="baixaTarifaWrap">TARIFA ESPECIAL POR KM (R$/KM)<input type="number" name="tarifa_especial_km" id="baixaTarifa" min="0.000001" step="0.000001" placeholder="Tarifa excepcional"></label>
+          </div>
+          <label class="control-label">MOTIVO / OBSERVAÇÃO<input type="text" name="motivo" id="baixaMotivo" maxlength="500" placeholder="Ex.: caminhão quebrado, rota interrompida"></label>
+          <div class="custo-extra-preview" id="baixaPreview" aria-live="polite">Selecione motorista, dia, KM rodado e valor especial.</div>
+          <button type="submit" class="btn primario largo">Salvar baixa quilometragem e recalcular MKP</button>
+        </form>
+        <p class="nota-metodologia">A diária contratada não é usada automaticamente em dias de baixa quilometragem. A operação deve informar o <b>valor final a pagar</b> ou uma <b>tarifa especial por KM</b>. Se houver KM excedente no mesmo dia, revise o apontamento antes. O valor especial é registrado nesta tela sem senha.</p>
+      </article>
+      <article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">BAIXAS REGISTRADAS</span><h2>Pagamentos excepcionais por baixa rodagem</h2></div><span id="baixasTotal" class="pill">0 apontamentos</span></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>AGREGADO</th><th>KM CONTRATUAL</th><th>KM RODADO</th><th>DIÁRIA CONTRATUAL</th><th>VALOR PAGO</th><th>REDUÇÃO</th><th>MOTIVO</th></tr></thead><tbody id="baixasTabela"></tbody></table></div></article>
+      <article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">CUSTOS FORA DO CONTRATO</span><h2>Valores excedentes e despesas registradas</h2><p>O excedente em KM e o pagamento de excedente em reais são grandezas distintas. O custo utiliza o valor financeiro já apurado, sem multiplicação. Lançamentos anteriores seguem preservados.</p></div><span class="pill" id="extraRegistrosTotal">0 lançamentos</span></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>MOTORISTA</th><th>KM RODADO</th><th>KM CONTRATUAL</th><th>KM EXCEDENTE</th><th>TARIFA REF. KM</th><th>VALOR EXCEDENTE (R$)</th><th>PEDÁGIO / AJUDANTE / ADICIONAL</th><th>CUSTO EXTRA TOTAL</th><th>OBSERVAÇÃO</th></tr></thead><tbody id="extrasRegistradasTabela"></tbody></table></div><p class="nota-metodologia">Os lançamentos podem ser registrados e corrigidos diretamente na Gestão, sem senha.</p></article>
+      <article class="painel"><div class="painel-cabecalho"><div><span class="eyebrow">INTEGRIDADE DA INFORMAÇÃO</span><h2>Linhas não aproveitadas dos agregados cadastrados</h2></div><span id="totalPendencias" class="pill">0 ocorrências</span></div><div class="table-wrap"><table><thead><tr><th>ARQUIVO</th><th>LINHA</th><th>PLACA</th><th>MOTIVO</th><th>RECEITA NÃO CLASSIFICADA</th></tr></thead><tbody id="pendenciasTabela"></tbody></table></div></article>
+    </section>
+
+    <section class="page" id="pagina-spot">
+      <div class="titulo-pagina"><div><span class="eyebrow">CONTROLE DE VIAGENS ESPORÁDICAS</span><h1>Desempenho <em>SPOT.</em></h1><p>Indicadores, viagens e valores por motorista, com a mesma visão gerencial dos agregados fixos.</p></div><span class="pill">1 contratação = 1 viagem</span></div>
+      <div class="spot-hero">
+        <div><div class="eyebrow">OPERAÇÃO SPOT</div><h2>Viagens, custo e rentabilidade em um só lugar.</h2><p>Selecione o motorista, confira as viagens realizadas, digite o valor combinado e monte a rota para gerar o PDF de aprovação.</p></div>
+        <span class="spot-hero-icon">SPOT</span>
+      </div>
+      <article class="painel">
+        <div class="painel-cabecalho"><div><span class="eyebrow">FILTROS DE ANÁLISE</span><h2>Selecione o período e o motorista</h2><p>O filtro de motorista inclui tanto o principal quanto o segundo motorista da contratação.</p></div></div>
+        <div class="spot-filtros">
+          <label class="control-label">DATA INICIAL<input type="date" id="spotDataInicio"></label>
+          <label class="control-label">DATA FINAL<input type="date" id="spotDataFim"></label>
+          <label class="control-label">MOTORISTA SPOT<select id="spotMotorista"><option value="">Todos os motoristas</option></select></label>
+          <label class="control-label">ROTA<select id="spotRotaFiltro"><option value="">Todas as rotas</option></select></label>
+          <button id="spotAtualizar" type="button" class="btn primario">Atualizar análise</button>
+        </div>
+      </article>
+      <section class="spot-kpis" id="spotKpis" aria-label="Indicadores SPOT"></section>
+      <p class="spot-legenda-kpis"><b>Fonte da receita, NF e peso:</b> SSW 0146, vinculada por placa e data. <b>Fonte de custo:</b> valor manual salvo para a viagem; na ausência dele, VALOR COMBINADO da planilha SPOTS. O valor manual substitui o da planilha, não é somado.</p>
+      <div id="spotAvisos" class="spot-inline-info" aria-live="polite">Os dados SPOT serão exibidos aqui.</div>
+      <article class="painel" id="spotPainelRanking">
+        <div class="painel-cabecalho"><div><span class="eyebrow">MESMA VISÃO DOS AGREGADOS</span><h2>Desempenho por motorista SPOT</h2><p>Clique no nome para visualizar apenas as viagens dele. Uma viagem com dois motoristas aparece no perfil dos dois, mas é contada uma única vez no total da operação.</p></div></div>
+        <div class="table-wrap spot-grade-wrap"><table class="spot-grade spot-ranking"><thead><tr>
+          <th>MOTORISTA</th><th>VIAGENS</th><th>MANIFESTOS</th><th>RECEITA</th><th>VALOR TOTAL NF</th><th>PESO</th><th>CUSTO</th><th>RESULTADO</th><th>MKP</th><th>REVISÃO</th>
+        </tr></thead><tbody id="spotRankingMotoristas"><tr><td colspan="10" class="sem-dados">Aguardando contratos SPOT.</td></tr></tbody></table></div>
+      </article>
+      <article class="painel">
+        <div class="painel-cabecalho"><div><span class="eyebrow">DETALHAMENTO DAS VIAGENS</span><h2>Viagens, manifestos e custos</h2><p>Uma linha por viagem (placa + data). Use "Editar SPOT" para informar o segundo motorista ou digitar o valor da contratação.</p></div><span class="pill" id="spotTotalViagens">0 viagens</span></div>
+        <div class="table-wrap spot-grade-wrap"><table class="spot-grade spot-grade-servicos"><thead><tr>
+          <th>DATA / PLACA</th><th>MOTORISTA(S)</th><th>ROTA</th><th>RECEITA</th><th>VALOR NF</th><th>PESO</th><th>CUSTO SPOT</th><th>RESULTADO</th><th>MKP</th><th>MANIFESTOS</th><th>AÇÕES</th>
+        </tr></thead><tbody id="spotTabela"><tr><td colspan="11" class="sem-dados">Importe as contratações SPOT para começar.</td></tr></tbody></table></div>
+      </article>
+      <article class="painel oculto" id="spotEditorFinanceiro">
+        <div class="painel-cabecalho"><div><span class="eyebrow">EDIÇÃO POR VIAGEM</span><h2>Valor da contratação e motoristas</h2><p>Salve o valor negociado diretamente no BI. A planilha continua como referência e não sobrescreve valores digitados.</p></div><button type="button" class="btn secundario" id="spotFecharEdicao">Fechar</button></div>
+        <div class="spot-resumo-servico" id="spotEdicaoInfo"></div>
+        <form id="spotFormEdicao"><input id="spotEdicaoId" type="hidden">
+          <div class="campos-2">
+            <label class="control-label">MOTORISTA PRINCIPAL (PLANILHA)<input id="spotMotoristaPrincipal" readonly></label>
+            <label class="control-label">SEGUNDO MOTORISTA (OPCIONAL)<input id="spotSegundoMotorista" maxlength="160" list="spotSugestoesNomes" placeholder="Digite o nome do segundo motorista"><datalist id="spotSugestoesNomes"></datalist></label>
+            <label class="control-label">VALOR DA PLANILHA (REFERÊNCIA)<input id="spotValorPlanilha" readonly></label>
+            <label class="control-label">VALOR FINAL DO SPOT (R$)<input id="spotValorEditar" type="text" inputmode="decimal" required placeholder="Ex.: 1.250,00"></label>
+          </div>
+          <label class="control-label">OBSERVAÇÃO DO VALOR / NEGOCIAÇÃO<input id="spotValorObservacao" maxlength="500" placeholder="Ex.: valor fechado com dois motoristas"></label>
+          <div class="spot-actions"><button type="submit" class="btn primario">Salvar motorista(s) e valor SPOT</button><button type="button" id="spotRestaurarPlanilha" class="btn secundario">Restaurar valor da planilha</button></div>
+          <div class="spot-inline-info" id="spotEdicaoMensagem">O valor manual vale para a viagem inteira e não deve ser duplicado por motorista.</div>
+        </form>
+      </article>
+      <article class="painel oculto" id="spotDetalheMovimentos">
+        <div class="painel-cabecalho"><div><span class="eyebrow">RAIO-X INDIVIDUAL SPOT</span><h2>Manifestos, CT-es e valores</h2><p>Receita, notas fiscais e pesos por documento, do mesmo SSW 0146.</p></div><button type="button" class="btn secundario" id="spotFecharDetalhe">Fechar</button></div>
+        <div class="spot-resumo-servico" id="spotResumoDetalhe"></div><div id="spotDetalheKpis" class="spot-kpis"></div>
+        <div class="table-wrap"><table><thead><tr><th>MANIFESTO</th><th>CT-e</th><th>MOTORISTA NO SSW</th><th>RECEITA</th><th>VALOR NF</th><th>PESO</th></tr></thead><tbody id="spotTabelaMovimentos"></tbody></table></div>
+      </article>
+      <article class="painel oculto" id="spotEditor">
+        <div class="painel-cabecalho"><div><span class="eyebrow">MONTAGEM OPERACIONAL</span><h2>Rota para aprovação do gestor</h2><p>Digite origem, paradas e destino, cada um em uma linha. Salve e gere o PDF.</p></div><span id="spotRotaStatus" class="pill">Rascunho</span></div>
+        <div id="spotServicoInfo" class="spot-resumo-servico"></div>
+        <form id="spotFormRota"><input type="hidden" id="spotServicoId">
+          <label class="control-label spot-rota-campo">ROTA COMPLETA (UMA ETAPA POR LINHA)
+            <textarea id="spotRotaTexto" required maxlength="6500" rows="7" spellcheck="true" placeholder="Louveira / SP - Coleta&#10;Campinas / SP - Entrega 1&#10;Ribeirão Preto / SP - Entrega 2&#10;Brasília / DF - Entrega final"></textarea>
+          </label>
+          <div class="spot-rota-ajuda">A primeira linha é a origem, a última é o destino e as demais são paradas intermediárias.</div><div id="spotRotaPreview" class="spot-rota-preview">Digite ao menos a origem e o destino.</div>
+          <div class="campos-2"><label class="control-label">RESPONSÁVEL PELA MONTAGEM<input id="spotSolicitante" maxlength="120"></label><label class="control-label">OBSERVAÇÕES PARA APROVAÇÃO<textarea id="spotObservacoes" maxlength="3000" rows="3"></textarea></label></div>
+          <div class="spot-actions spot-actions-end"><button id="spotSalvarRota" class="btn primario" type="submit">Salvar montagem</button><button id="spotGerarPDF" class="btn secundario" type="button" disabled>Gerar PDF para aprovação</button></div>
+          <div class="spot-inline-info" id="spotRotaMensagem">O PDF será liberado após salvar a rota.</div>
+        </form>
+      </article>
+      <article class="painel">
+        <details class="spot-import-collapse"><summary><strong>Importar / atualizar as bases SPOT e SSW</strong><span>Abra somente quando precisar carregar novas planilhas</span></summary>
+          <div class="spot-import-grid">
+            <form id="spotFormCadastro" class="spot-subpanel"><strong>01 · Contratações SPOT</strong><p><b>ROTAS AGREGADOS ATUAL.xlsx</b>, aba SPOTS. A reimportação preserva os valores manuais e o segundo motorista.</p>
+              <label class="control-label">EXCEL SPOT<input name="arquivo" type="file" accept=".xlsx" required></label>
+              <div class="spot-actions"><button type="button" id="spotConferirCadastro" class="btn secundario">Conferir</button><button type="submit" class="btn primario">Importar SPOT</button><button type="button" id="spotImportarRede" class="btn secundario">Atualizar da rede S:</button></div>
+            </form>
+            <form id="spotFormSSW" class="spot-subpanel"><strong>02 · Movimentações SSW 0146</strong><p>Usar a extração acumulada completa com frete, NF, peso e manifestos.</p>
+              <label class="control-label">EXCEL SSW<input name="arquivo" type="file" accept=".xlsx" required></label><label class="check"><input type="checkbox" name="confirmar_mes_completo" value="sim" required> Confirmo extração acumulada completa.</label>
+              <div class="spot-actions"><button type="button" id="spotConferirSSW" class="btn secundario">Conferir</button><button type="submit" class="btn primario">Vincular SSW</button></div>
+            </form>
+          </div>
+          <div class="spot-inline-info" id="spotResumoImportacao">Use as planilhas originais. O SSW dos agregados fixos não é alterado.</div>
+        </details>
+      </article>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite" class="toast oculto"></div>
+  </main>
+</div>
+</body>
+</html>
